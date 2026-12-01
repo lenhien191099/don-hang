@@ -1,3 +1,68 @@
+
+
+tôi không tải được
+Có thể link tải ở tin nhắn trước bị lỗi. Mình gửi lại file code bằng đường dẫn mới nhé.
+
+Code Đơn Hàng – bản sửa mới nhất
+
+HTML · 32 KB
+Nhấn vào đây để tải file code
+
+Nếu vẫn không tải được, mình có thể gửi toàn bộ code trực tiếp trong tin nhắn để bạn copy, không cần tải file. Bạn chỉ cần nói "gửi code trực tiếp" nhé.
+
+
+don_hang_updated.html
+HTML
+This might also interest you.
+
+
+
+tôi nhấp vào thì ra đường link app của tôi
+
+Vậy là link đang bị mở nhầm sang app của bạn, xin lỗi bạn nhé. Mình sẽ không gửi lại link kiểu đó nữa.
+
+Mình có thể gửi toàn bộ code trực tiếp trong chat, để bạn:
+
+Sao chép code.
+
+Mở GitHub → file index.html.
+
+Chọn Edit.
+
+Dán code mới thay code cũ.
+
+Bạn thử tải bản TXT này nhé, thường mở và tải dễ hơn file HTML:
+
+📄 Tải toàn bộ code Đơn Hàng (.txt)
+
+Nếu vẫn không được, mình sẽ chia code thành nhiều phần và gửi thẳng vào chat để bạn copy, đảm bảo không cần tải file.
+
+
+don_hang_updated_code.txt
+Document
+tôi mở được nhưng k copy được
+
+Worked for 14s
+Bạn mở được file nhưng không copy được có thể do file đang mở ở chế độ xem trước. Mình hướng dẫn cách dễ nhất nhé:
+
+Cách 1 (dễ nhất):
+
+Mở file .txt vừa tải bằng Notepad (Sổ tay) trên máy tính.
+
+Nhấn Ctrl + A để chọn toàn bộ code.
+
+Nhấn Ctrl + C để copy.
+
+Vào GitHub, mở index.html → Edit.
+
+Nhấn Ctrl + A → Ctrl + V để thay code.
+
+Nếu bạn mở file bằng trình duyệt Chrome, hãy nhấp chuột phải → Open with (Mở bằng) → Notepad.
+
+Nếu bạn không copy được từ file, mình sẽ gửi code ngay trong chat bằng các khối code có nút Copy ở góc. Bạn chỉ cần bấm Copy là được.
+
+Mã khá dài nên mình sẽ chia thành nhiều phần để không bị thiếu. Đừng dán từng phần vào GitHub vội; đợi mình gửi đủ tất cả các phần rồi mình hướng dẫn bạn ghép và thay code một lần nhé.
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -198,7 +263,7 @@
                         <input type="text" id="cusName" placeholder="Nhập tên khách hàng">
                     </div>
                     <div class="form-group">
-                        <label>Số điện thoại (*)</label>
+                        <label>Số điện thoại (không bắt buộc)</label>
                         <input type="text" id="cusPhone" placeholder="Nhập số điện thoại">
                     </div>
                 </div>
@@ -207,10 +272,6 @@
                     <div class="form-group">
                         <label>Size bánh</label>
                         <input type="text" id="cakeSize" placeholder="Ví dụ: 18cm, 20cm...">
-                    </div>
-                    <div class="form-group">
-                        <label>Nội dung viết trên bánh</label>
-                        <input type="text" id="cakeContent" placeholder="Ví dụ: Chúc mừng sinh nhật An...">
                     </div>
                 </div>
 
@@ -273,7 +334,17 @@
         <!-- 2. Danh sách đơn -->
         <div id="list" class="tab-content">
             <div class="card">
-                <h2>Danh Sách Đơn Hàng Theo Ngày Lấy</h2>
+                <h2>Danh Sách Đơn Hàng</h2>
+                <div class="form-row" style="align-items: end; margin-bottom: 15px;">
+                    <div class="form-group" style="max-width: 320px; margin-bottom: 0;">
+                        <label>Chọn ngày lấy bánh</label>
+                        <input type="date" id="listDateInput" onchange="renderOrderListByDate()">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0; min-width: auto; flex: 0 0 auto;">
+                        <button type="button" class="btn" onclick="setListDateToday()">Hôm nay</button>
+                    </div>
+                </div>
+                <div id="listDateSummary" style="margin-bottom: 12px; font-weight: 600;"></div>
                 <div id="orderContainerByDate"></div>
             </div>
         </div>
@@ -353,6 +424,7 @@
             const yearMonth = now.toISOString().slice(0, 7);
             document.getElementById('reportMonthInput').value = yearMonth;
             document.getElementById('exportMonthInput').value = yearMonth;
+            document.getElementById('listDateInput').value = getLocalDateString(now);
 
             const savedPrimary = localStorage.getItem('primaryColor');
             const savedBg = localStorage.getItem('bgColor');
@@ -370,6 +442,18 @@
                 });
             });
         });
+
+        function getLocalDateString(date = new Date()) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function setListDateToday() {
+            document.getElementById('listDateInput').value = getLocalDateString();
+            renderOrderListByDate();
+        }
 
         function changeTheme(primary, bg) {
             applyTheme(primary, bg);
@@ -424,8 +508,8 @@
             const cakePrice = document.getElementById('cakePrice').value;
             const pickupDateTime = document.getElementById('pickupDateTime').value;
 
-            if (!cusName || !cusPhone || !cakePrice || !pickupDateTime) {
-                alert('Vui lòng điền đầy đủ các thông tin bắt buộc: Tên khách hàng, Số điện thoại, Giá bánh và Thời gian lấy bánh!');
+            if (!cusName || !cakePrice || !pickupDateTime) {
+                alert('Vui lòng điền đầy đủ các thông tin bắt buộc: Tên khách hàng, Giá bánh và Thời gian lấy bánh!');
                 return;
             }
 
@@ -438,7 +522,6 @@
                 cusName: cusName,
                 cusPhone: cusPhone,
                 cakeSize: document.getElementById('cakeSize').value,
-                cakeContent: document.getElementById('cakeContent').value,
                 cakePrice: rawPrice * 1000,
                 deposit: rawDeposit * 1000,
                 otherFee: rawFee * 1000,
@@ -481,82 +564,78 @@
 
         function renderOrderListByDate() {
             const container = document.getElementById('orderContainerByDate');
+            const selectedDate = document.getElementById('listDateInput').value || getLocalDateString();
+            const summary = document.getElementById('listDateSummary');
             container.innerHTML = '';
-            const keys = Object.keys(ordersData);
-            
-            if (keys.length === 0) {
-                container.innerHTML = `<p style="text-align:center; padding: 20px;">Chưa có đơn hàng nào được tạo.</p>`;
+
+            const selectedOrders = Object.keys(ordersData)
+                .map(id => ({ id, ...ordersData[id] }))
+                .filter(item => item.pickupDateTime && item.pickupDateTime.split('T')[0] === selectedDate)
+                .sort((a, b) => a.pickupDateTime.localeCompare(b.pickupDateTime));
+
+            const formattedDate = new Date(`${selectedDate}T00:00:00`).toLocaleDateString('vi-VN', {
+                weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric'
+            });
+            summary.textContent = `${formattedDate} — ${selectedOrders.length} đơn hàng`;
+
+            if (selectedOrders.length === 0) {
+                container.innerHTML = `<p style="text-align:center; padding: 20px;">Ngày này chưa có đơn hàng nào.</p>`;
                 return;
             }
 
-            let grouped = {};
-            keys.forEach(k => {
-                const item = ordersData[k];
-                if(item.pickupDateTime) {
-                    let datePart = item.pickupDateTime.split('T')[0];
-                    if(!grouped[datePart]) grouped[datePart] = [];
-                    grouped[datePart].push({ id: k, ...item });
-                }
-            });
+            let html = `
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ảnh mẫu</th>
+                                <th>Khách hàng</th>
+                                <th>SĐT</th>
+                                <th>Size bánh</th>
+                                <th>Giờ lấy</th>
+                                <th>Giá bánh</th>
+                                <th>Cọc</th>
+                                <th>Phí khác</th>
+                                <th>Thanh toán</th>
+                                <th>Trạng thái</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
 
-            let sortedDates = Object.keys(grouped).sort();
+            selectedOrders.forEach(item => {
+                const price = Number(item.cakePrice || 0);
+                const deposit = Number(item.deposit || 0);
+                const fee = Number(item.otherFee || 0);
+                const finalPay = (price + fee) - deposit;
+                const timeOnly = item.pickupDateTime.split('T')[1] || '';
+                const imgTag = item.cakeImage
+                    ? `<img src="${item.cakeImage}" class="cake-img-thumb">`
+                    : `<span>Không có</span>`;
 
-            sortedDates.forEach(dateStr => {
-                let formattedDate = new Date(dateStr).toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric' });
-                
-                let html = `
-                    <div class="date-group-title">📅 Ngày lấy bánh: ${formattedDate}</div>
-                    <div style="overflow-x: auto;">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Ảnh mẫu</th>
-                                    <th>Khách hàng</th>
-                                    <th>SĐT</th>
-                                    <th>Size & Nội dung</th>
-                                    <th>Giờ lấy</th>
-                                    <th>Giá bánh</th>
-                                    <th>Cọc</th>
-                                    <th>Thanh toán</th>
-                                    <th>Trạng thái</th>
-                                    <th>Hành động</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                html += `
+                    <tr>
+                        <td>${imgTag}</td>
+                        <td><b>${item.cusName || ''}</b></td>
+                        <td>${item.cusPhone || ''}</td>
+                        <td>${item.cakeSize || ''}</td>
+                        <td><b>${timeOnly}</b></td>
+                        <td>${price.toLocaleString('vi-VN')} đ</td>
+                        <td>${deposit.toLocaleString('vi-VN')} đ</td>
+                        <td>${fee.toLocaleString('vi-VN')} đ</td>
+                        <td><b>${finalPay.toLocaleString('vi-VN')} đ</b></td>
+                        <td><b>${item.orderStatus || ''}</b></td>
+                        <td class="actions-cell">
+                            <button class="btn-edit" onclick="editOrder('${item.id}')">Sửa</button>
+                            <button class="btn-delete" onclick="deleteOrder('${item.id}')">Xóa</button>
+                        </td>
+                    </tr>
                 `;
-
-                grouped[dateStr].sort((a, b) => a.pickupDateTime.localeCompare(b.pickupDateTime));
-
-                grouped[dateStr].forEach(item => {
-                    let price = Number(item.cakePrice || 0);
-                    let deposit = Number(item.deposit || 0);
-                    let fee = Number(item.otherFee || 0);
-                    let finalPay = (price + fee) - deposit;
-                    let timeOnly = item.pickupDateTime.split('T')[1] || '';
-                    let imgTag = item.cakeImage ? `<img src="${item.cakeImage}" class="cake-img-thumb">` : `<span>Không có</span>`;
-
-                    html += `
-                        <tr>
-                            <td>${imgTag}</td>
-                            <td><b>${item.cusName}</b></td>
-                            <td>${item.cusPhone}</td>
-                            <td>Size: ${item.cakeSize || ''}<br>ND: ${item.cakeContent || ''}</td>
-                            <td><b>${timeOnly}</b></td>
-                            <td>${price.toLocaleString('vi-VN')}</td>
-                            <td>${deposit.toLocaleString('vi-VN')}</td>
-                            <td><b>${finalPay.toLocaleString('vi-VN')} đ</b></td>
-                            <td><b>${item.orderStatus}</b></td>
-                            <td class="actions-cell">
-                                <button class="btn-edit" onclick="editOrder('${item.id}')">Sửa</button>
-                                <button class="btn-delete" onclick="deleteOrder('${item.id}')">Xóa</button>
-                            </td>
-                        </tr>
-                    `;
-                });
-
-                html += `</tbody></table></div>`;
-                container.innerHTML += html;
             });
+
+            html += `</tbody></table></div>`;
+            container.innerHTML = html;
         }
 
         function editOrder(id) {
@@ -565,7 +644,6 @@
             document.getElementById('cusName').value = item.cusName;
             document.getElementById('cusPhone').value = item.cusPhone;
             document.getElementById('cakeSize').value = item.cakeSize || '';
-            document.getElementById('cakeContent').value = item.cakeContent || '';
             
             document.getElementById('cakePrice').value = (item.cakePrice || 0) / 1000;
             document.getElementById('deposit').value = (item.deposit || 0) / 1000;
@@ -600,7 +678,6 @@
             document.getElementById('cusName').value = '';
             document.getElementById('cusPhone').value = '';
             document.getElementById('cakeSize').value = '';
-            document.getElementById('cakeContent').value = '';
             document.getElementById('cakePrice').value = '';
             document.getElementById('deposit').value = '0';
             document.getElementById('otherFee').value = '0';
@@ -704,7 +781,6 @@
                             "Tên Khách Hàng": item.cusName,
                             "Số Điện Thoại": item.cusPhone,
                             "Size Bánh": item.cakeSize,
-                            "Nội Dung Bánh": item.cakeContent,
                             "Thời Gian Lấy": item.pickupDateTime.replace('T', ' '),
                             "Giá Bánh": price,
                             "Tiền Cọc": deposit,
@@ -731,3 +807,7 @@
     </script>
 </body>
 </html>
+
+
+
+
