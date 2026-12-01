@@ -4,10 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản Lý Đơn Hàng Tiệm Bánh</title>
-    <!-- Thư viện Firebase Realtime Database (Compat) -->
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
-    <!-- Thư viện SheetJS để xuất Excel -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <style>
         :root {
@@ -19,7 +17,6 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: var(--bg-color); color: var(--text-color); transition: background 0.3s; }
-
         header {
             background-color: var(--primary-color);
             color: white;
@@ -30,7 +27,6 @@
             justify-content: space-between;
             align-items: center;
         }
-
         .nav-container {
             display: flex;
             justify-content: center;
@@ -40,7 +36,6 @@
             background: white;
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
-
         .nav-btn {
             background: white;
             color: var(--primary-color);
@@ -51,21 +46,17 @@
             font-weight: 600;
             transition: all 0.3s;
         }
-
         .nav-btn.active, .nav-btn:hover {
             background: var(--primary-color);
             color: white;
         }
-
         .container {
             max-width: 1200px;
             margin: 20px auto;
             padding: 0 15px;
         }
-
         .tab-content { display: none; }
         .tab-content.active { display: block; }
-
         .card {
             background: var(--card-bg);
             border-radius: 10px;
@@ -73,9 +64,7 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
             margin-bottom: 20px;
         }
-
         h2 { color: var(--primary-color); margin-bottom: 15px; font-size: 22px; }
-
         .form-row {
             display: flex;
             gap: 15px;
@@ -97,7 +86,6 @@
             margin-top: 3px;
             display: block;
         }
-
         .btn {
             background: var(--primary-color);
             color: white;
@@ -109,7 +97,6 @@
             font-size: 15px;
         }
         .btn:hover { opacity: 0.9; }
-
         .date-group-title {
             background: var(--primary-color);
             color: white;
@@ -119,14 +106,12 @@
             margin-bottom: 10px;
             font-size: 16px;
         }
-
         table {
             width: 100%;
             border-collapse: collapse;
             background: white;
             margin-bottom: 15px;
         }
-
         table th, table td {
             padding: 10px;
             border: 1px solid #eee;
@@ -134,12 +119,10 @@
             font-size: 13px;
             vertical-align: middle;
         }
-
         table th {
             background-color: #f8f9fa;
             color: #333;
         }
-
         .cake-img-thumb {
             width: 50px;
             height: 50px;
@@ -147,7 +130,6 @@
             border-radius: 4px;
             border: 1px solid #ddd;
         }
-
         .actions-cell button {
             padding: 5px 8px;
             margin-right: 3px;
@@ -157,7 +139,6 @@
         }
         .btn-edit { background: #ffc107; color: #333; }
         .btn-delete { background: #dc3545; color: white; }
-
         .theme-box {
             display: inline-block;
             width: 40px;
@@ -171,7 +152,6 @@
     </style>
 </head>
 <body>
-
     <header>
         <span>Quản Lý Tiệm Bánh</span>
         <span id="headerStatus" style="font-size: 13px; font-weight: normal;">Đang kết nối...</span>
@@ -186,12 +166,10 @@
     </div>
 
     <div class="container">
-        <!-- 1. Tạo đơn -->
         <div id="create" class="tab-content active">
             <div class="card">
                 <h2>Tạo Đơn Hàng Mới</h2>
                 <input type="hidden" id="orderId">
-
                 <div class="form-row">
                     <div class="form-group">
                         <label>Tên khách hàng (*)</label>
@@ -202,14 +180,12 @@
                         <input type="text" id="cusPhone" placeholder="Nhập số điện thoại">
                     </div>
                 </div>
-
                 <div class="form-row">
                     <div class="form-group">
                         <label>Size bánh</label>
                         <input type="text" id="cakeSize" placeholder="Ví dụ: 18cm, 20cm...">
                     </div>
                 </div>
-
                 <div class="form-row">
                     <div class="form-group">
                         <label>Giá bánh (*)</label>
@@ -227,7 +203,6 @@
                         <span class="money-note" id="noteOtherFee">= 0 đ</span>
                     </div>
                 </div>
-
                 <div class="form-row">
                     <div class="form-group">
                         <label>Thời gian lấy bánh (Ngày & Giờ) (*)</label>
@@ -242,16 +217,11 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="form-group">
                     <label>Ghi chú thêm</label>
                     <textarea id="note" rows="2" placeholder="Yêu cầu cốt bánh, nến, dao muỗng..."></textarea>
                 </div>
-
-                <button class="btn" onclick="saveOrderData()">Lưu Đơn Hàng</button>
-            </div>
-        </div>
-                        <div class="form-group">
+                                <div class="form-group">
                     <label>Trạng thái đơn hàng</label>
                     <select id="orderStatus">
                         <option value="Mới đặt">Mới đặt</option>
@@ -260,16 +230,14 @@
                         <option value="Đã hủy">Đã hủy</option>
                     </select>
                 </div>
-
                 <div style="background: #fff3cd; padding: 12px; border-radius: 6px; margin-bottom: 20px; font-weight: bold;">
-                    Tổng tiền cần thanh toán (Giá bánh + Phí khác - Cọc): <span id="displayTotalText" style="color: var(--primary-color);">0 đ</span>
+                    Tổng tiền cần thanh toán (Giá bánh + Phí khác - Cọc):
+                    <span id="displayTotalText" style="color: var(--primary-color);">0 đ</span>
                 </div>
-
                 <button type="button" class="btn" onclick="saveOrderData()">Lưu Đơn Hàng</button>
             </div>
         </div>
 
-        <!-- 2. Danh sách đơn -->
         <div id="list" class="tab-content">
             <div class="card">
                 <h2>Danh Sách Đơn Hàng</h2>
@@ -287,7 +255,6 @@
             </div>
         </div>
 
-        <!-- 3. Báo cáo -->
         <div id="report" class="tab-content">
             <div class="card">
                 <h2>Báo Cáo Doanh Thu</h2>
@@ -301,7 +268,6 @@
             </div>
         </div>
 
-        <!-- 4. Xuất Excel -->
         <div id="export" class="tab-content">
             <div class="card">
                 <h2>Xuất Dữ Liệu Ra Excel</h2>
@@ -322,7 +288,6 @@
             </div>
         </div>
 
-        <!-- 5. Cài đặt -->
         <div id="settings" class="tab-content">
             <div class="card">
                 <h2>Cài Đặt Giao Diện Ứng Dụng</h2>
@@ -339,7 +304,6 @@
     </div>
 
     <script>
-        // --- CẤU HÌNH FIREBASE CHUẨN COMPAT ---
         const firebaseConfig = {
             apiKey: "AIzaSyDn8i7HIOREy1_L2zs6hOtNJKer1a0oanI",
             authDomain: "quan-ly-don-hang-1d4ca.firebaseapp.com",
@@ -351,10 +315,8 @@
             measurementId: "G-D424NF6173"
         };
 
-        // Khởi tạo Firebase
         firebase.initializeApp(firebaseConfig);
         const database = firebase.database();
-
         let ordersData = {};
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -439,8 +401,7 @@
         }, (error) => {
             document.getElementById('headerStatus').innerText = 'Lỗi kết nối cơ sở dữ liệu!';
         });
-
-        function saveOrderData() {
+                function saveOrderData() {
             const cusName = document.getElementById('cusName').value.trim();
             const cusPhone = document.getElementById('cusPhone').value.trim();
             const cakePrice = document.getElementById('cakePrice').value;
@@ -501,7 +462,27 @@
         }
 
         function renderOrderListByDate() {
-                        let html = `
+            const container = document.getElementById('orderContainerByDate');
+            const selectedDate = document.getElementById('listDateInput').value || getLocalDateString();
+            const summary = document.getElementById('listDateSummary');
+            container.innerHTML = '';
+
+            const selectedOrders = Object.keys(ordersData)
+                .map(id => ({ id, ...ordersData[id] }))
+                .filter(item => item.pickupDateTime && item.pickupDateTime.split('T')[0] === selectedDate)
+                .sort((a, b) => a.pickupDateTime.localeCompare(b.pickupDateTime));
+
+            const formattedDate = new Date(`${selectedDate}T00:00:00`).toLocaleDateString('vi-VN', {
+                weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric'
+            });
+            summary.textContent = `${formattedDate} — ${selectedOrders.length} đơn hàng`;
+
+            if (selectedOrders.length === 0) {
+                container.innerHTML = `<p style="text-align:center; padding: 20px;">Ngày này chưa có đơn hàng nào.</p>`;
+                return;
+            }
+
+            let html = `
                 <div style="overflow-x: auto;">
                     <table>
                         <thead>
@@ -571,7 +552,7 @@
             document.getElementById('note').value = item.note || '';
             document.getElementById('orderStatus').value = item.orderStatus;
 
-            if(item.cakeImage) {
+            if (item.cakeImage) {
                 document.getElementById('cakeImageBase64').value = item.cakeImage;
                 let preview = document.getElementById('imgPreview');
                 preview.src = item.cakeImage;
@@ -607,8 +588,7 @@
             document.getElementById('orderStatus').value = 'Mới đặt';
             calculateTotal();
         }
-
-        function renderReport() {
+                function renderReport() {
             const selectedMonth = document.getElementById('reportMonthInput').value;
             const keys = Object.keys(ordersData);
 
@@ -642,7 +622,9 @@
                     <h3>Tổng kết tháng ${selectedMonth}:</h3>
                     <p>Tổng số đơn hàng: <b>${totalMonthOrders}</b></p>
                     <p>Số đơn đã hoàn thành: <b>${completedOrders}</b></p>
-                    <p>Tổng doanh thu dự kiến / thực tế: <b style="color: var(--primary-color); font-size: 18px;">${totalMonthRev.toLocaleString('vi-VN')} đ</b></p>
+                    <p>Tổng doanh thu dự kiến / thực tế:
+                    <b style="color: var(--primary-color); font-size: 18px;">
+                    ${totalMonthRev.toLocaleString('vi-VN')} đ</b></p>
                 </div>
                 <h3>Chi tiết doanh thu theo ngày trong tháng:</h3>
                 <table>
@@ -657,6 +639,7 @@
             `;
 
             let sortedDays = Object.keys(dailyStats).sort();
+
             if (sortedDays.length === 0) {
                 reportHtml += `<tr><td colspan="3" style="text-align:center;">Không có dữ liệu trong tháng này</td></tr>`;
             } else {
@@ -677,7 +660,8 @@
 
         function toggleExportMonthInput() {
             const val = document.getElementById('exportType').value;
-            document.getElementById('exportMonthGroup').style.display = (val === 'month') ? 'block' : 'none';
+            document.getElementById('exportMonthGroup').style.display =
+                (val === 'month') ? 'block' : 'none';
         }
 
         function exportToExcel() {
@@ -686,6 +670,7 @@
             const keys = Object.keys(ordersData);
 
             let dataToExport = [];
+
             keys.forEach(k => {
                 const item = ordersData[k];
                 if (item.pickupDateTime) {
@@ -695,6 +680,7 @@
                         let price = Number(item.cakePrice || 0);
                         let deposit = Number(item.deposit || 0);
                         let fee = Number(item.otherFee || 0);
+
                         dataToExport.push({
                             "Tên Khách Hàng": item.cusName,
                             "Số Điện Thoại": item.cusPhone,
@@ -711,7 +697,7 @@
                 }
             });
 
-            if(dataToExport.length === 0) {
+            if (dataToExport.length === 0) {
                 alert("Không có dữ liệu để xuất file!");
                 return;
             }
@@ -719,7 +705,11 @@
             const worksheet = XLSX.utils.json_to_sheet(dataToExport);
             const workbook = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(workbook, worksheet, "DanhSachDonHang");
-            let fileName = (exportType === 'month') ? `DonHang_Thang_${selectedMonth}.xlsx` : `TatCaDonHang.xlsx`;
+
+            let fileName = (exportType === 'month')
+                ? `DonHang_Thang_${selectedMonth}.xlsx`
+                : `TatCaDonHang.xlsx`;
+
             XLSX.writeFile(workbook, fileName);
         }
     </script>
