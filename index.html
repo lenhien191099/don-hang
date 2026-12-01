@@ -19,7 +19,7 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: var(--bg-color); color: var(--text-color); transition: background 0.3s; }
-        
+
         header {
             background-color: var(--primary-color);
             color: white;
@@ -191,7 +191,7 @@
             <div class="card">
                 <h2>Tạo Đơn Hàng Mới</h2>
                 <input type="hidden" id="orderId">
-                
+
                 <div class="form-row">
                     <div class="form-group">
                         <label>Tên khách hàng (*)</label>
@@ -248,7 +248,10 @@
                     <textarea id="note" rows="2" placeholder="Yêu cầu cốt bánh, nến, dao muỗng..."></textarea>
                 </div>
 
-                <div class="form-group">
+                <button class="btn" onclick="saveOrderData()">Lưu Đơn Hàng</button>
+            </div>
+        </div>
+                        <div class="form-group">
                     <label>Trạng thái đơn hàng</label>
                     <select id="orderStatus">
                         <option value="Mới đặt">Mới đặt</option>
@@ -498,27 +501,7 @@
         }
 
         function renderOrderListByDate() {
-            const container = document.getElementById('orderContainerByDate');
-            const selectedDate = document.getElementById('listDateInput').value || getLocalDateString();
-            const summary = document.getElementById('listDateSummary');
-            container.innerHTML = '';
-
-            const selectedOrders = Object.keys(ordersData)
-                .map(id => ({ id, ...ordersData[id] }))
-                .filter(item => item.pickupDateTime && item.pickupDateTime.split('T')[0] === selectedDate)
-                .sort((a, b) => a.pickupDateTime.localeCompare(b.pickupDateTime));
-
-            const formattedDate = new Date(`${selectedDate}T00:00:00`).toLocaleDateString('vi-VN', {
-                weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric'
-            });
-            summary.textContent = `${formattedDate} — ${selectedOrders.length} đơn hàng`;
-
-            if (selectedOrders.length === 0) {
-                container.innerHTML = `<p style="text-align:center; padding: 20px;">Ngày này chưa có đơn hàng nào.</p>`;
-                return;
-            }
-
-            let html = `
+                        let html = `
                 <div style="overflow-x: auto;">
                     <table>
                         <thead>
@@ -579,7 +562,7 @@
             document.getElementById('cusName').value = item.cusName;
             document.getElementById('cusPhone').value = item.cusPhone;
             document.getElementById('cakeSize').value = item.cakeSize || '';
-            
+
             document.getElementById('cakePrice').value = (item.cakePrice || 0) / 1000;
             document.getElementById('deposit').value = (item.deposit || 0) / 1000;
             document.getElementById('otherFee').value = (item.otherFee || 0) / 1000;
@@ -643,7 +626,7 @@
                     if (monthPart === selectedMonth) {
                         totalMonthOrders++;
                         if (item.orderStatus === 'Đã hoàn thành') completedOrders++;
-                        
+
                         let orderTotal = Number(item.cakePrice || 0) + Number(item.otherFee || 0);
                         totalMonthRev += orderTotal;
 
@@ -707,7 +690,7 @@
                 const item = ordersData[k];
                 if (item.pickupDateTime) {
                     let monthPart = item.pickupDateTime.split('T')[0].slice(0, 7);
-                    
+
                     if (exportType === 'all' || monthPart === selectedMonth) {
                         let price = Number(item.cakePrice || 0);
                         let deposit = Number(item.deposit || 0);
@@ -742,7 +725,3 @@
     </script>
 </body>
 </html>
-
-
-
-
